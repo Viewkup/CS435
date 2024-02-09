@@ -29,14 +29,19 @@ int system(const char *cmdstring) { /* version with out signal handling */
 }
 
 void err_sys(char message[]) {
-	fprintf(stderr, "%s", message);
+	// print error message to stderr
+	perror(message);
 }
 
 void pr_exit(int status) {
         if (WIFEXITED(status))
-                printf("normal termination, exit status = %d\n", WEXITSTATUS(status));
+		// normal exit
+                printf("normal termination, exit status = %d\n",
+                                WEXITSTATUS(status));
         else if (WIFSIGNALED(status))
-                printf("abnormal termination, signal number = %d%s\n", WTERMSIG(status),
+		// abnormal exit
+                printf("abnormal termination, signal number = %d%s\n",
+                                WTERMSIG(status),
 #ifdef  WCOREDUMP
                                 WCOREDUMP(status) ? " (core file generated)" : "");
 #else
@@ -50,8 +55,8 @@ void pr_exit(int status) {
 int main(void) {
 	int status;
 
+	// run date command
 	if ((status = system("date")) < 0)
-		fprintf(stderr, "system() error");
 		err_sys("system() error");
 
 	pr_exit(status);
