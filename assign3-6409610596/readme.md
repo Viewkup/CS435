@@ -1,4 +1,4 @@
 ### Make all program
-## make all
+## $ make all
 ### Clean all program
-## make clean
+## $ make clean
