@@ -1,5 +1,4 @@
-all:
-	fork fork2 fork3 fork4 fork5 fork6 fork8 fork9 mycat myls
+all: fork fork2 fork3 fork4 fork5 fork6 fork8 fork9 mycat myls
 
 fork: fork.c
 	gcc -o fork fork.c
